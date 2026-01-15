@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* =========================================
+   QALA - Museum-Style Design System
+   Earthy Indian Color Palette
+   ========================================= */
+
+:root {
+  /* Colors - Earthy Indian Palette */
+  --ivory: #FDFBF7;
+  --cream: #E8E4DB;
+  --terracotta: #C8553D;
+  /* Refined terracotta */
+  --indigo: #2D3A56;
+  --natural-brown: #8D7B68;
+  --deep-brown: #3D3229;
+  --warm-gold: #B8956B;
+  --soft-sage: #8A9A7E;
+  --muted-rust: #A0402C;
+
+  /* Text Colors */
+  --text-primary: #2C241E;
+  --text-secondary: #5D544D;
+  /* Softer readable text */
+  --text-muted: #8C7B6C;
+
+  /* Functional Colors */
+  --background: var(--ivory);
+  --foreground: var(--deep-brown);
+  --border: var(--cream);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --container-max: 1440px;
+  --header-height: 80px;
+  --section-padding: clamp(4rem, 8vw, 8rem);
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-terracotta: var(--terracotta);
+  --color-indigo: var(--indigo);
+  --color-natural-brown: var(--natural-brown);
+  --color-deep-brown: var(--deep-brown);
+  --color-warm-gold: var(--warm-gold);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  /* Premium text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.7;
+}
+
+/* Typography System */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  /* Lighter weights feel more premium */
+  line-height: 1.2;
+  color: var(--deep-brown);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* Container Utility */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 3rem);
+}
+
+/* Section Spacing */
+.section {
+  padding: var(--section-padding) 0;
+}
+
+/* Subtle Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s var(--ease-out-expo) forwards;
+}
+
+.fade-in-up {
+  animation: fadeInUp 1s var(--ease-out-expo) forwards;
+}
+
+/* Image Treatment */
+.artwork-image {
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.artwork-image:hover {
+  transform: scale(1.02);
+}
+
+/* Link Styles */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--terracotta);
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--muted-rust);
+  color: white;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--natural-brown);
+  color: var(--natural-brown);
+}
+
+.btn-outline:hover {
+  background: var(--natural-brown);
+  color: white;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--cream);
+  width: 100%;
+  margin: 3rem 0;
+}
+
+/* Selection Color */
+::selection {
+  background: var(--terracotta);
+  color: white;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--natural-brown);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--deep-brown);
+}
